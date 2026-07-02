@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}My Bookings{% endblock %}
+{% block content %}
+<h2 class="h4 mb-4">My Booking History</h2>
+<div class="table-responsive">
+<table class="table table-hover bg-white align-middle">
+    <thead>
+        <tr><th>Experience</th><th>Guide</th><th>Date</th><th>Time</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+        {% for booking in bookings %}
+        <tr>
+            <td><a href="{{ url_for('main.experience_detail', experience_id=booking.experience.id) }}">{{ booking.experience.title }}</a></td>
+            <td>{{ booking.experience.guide.user.full_name }}</td>
+            <td>{{ booking.booking_date.strftime('%d %b %Y') }}</td>
+            <td>{{ booking.booking_time.strftime('%H:%M') }}</td>
+            <td><span class="badge status-{{ booking.status }}">{{ booking.status|title }}</span></td>
+            <td class="text-end">
+                {% if booking.status == 'completed' and not booking.review %}
+                <a href="{{ url_for('bookings.submit_review', booking_id=booking.id) }}" class="btn btn-sm btn-primary">Leave Review</a>
+                {% elif booking.review %}
+                <span class="text-warning">{{ booking.review.rating|stars }}</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-muted py-4">You have no bookings yet. <a href="{{ url_for('main.experience_list') }}">Explore experiences</a>.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

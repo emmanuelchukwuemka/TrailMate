@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block hero %}
+<section class="hero hero-full-bleed">
+    <div class="container hero-content">
+        <div class="row">
+            <div class="col-lg-8">
+                <span class="hero-eyebrow"><i class="bi bi-patch-check-fill"></i> Verified Local Guides</span>
+                <h1>Discover Trusted Local Tour Guides &amp; Authentic Experiences</h1>
+                <p class="lead">Book verified guides, explore hand-picked local experiences, and share honest reviews &mdash; all in one place.</p>
+
+                <form action="{{ url_for('main.experience_list') }}" method="get" class="hero-search">
+                    <div class="row g-2 align-items-center">
+                        <div class="col-md-5">
+                            <input type="text" name="query" class="form-control" placeholder="What do you want to experience?">
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" name="location" class="form-control" placeholder="Where? e.g. Umudike">
+                        </div>
+                        <div class="col-md-3">
+                            <button class="btn btn-accent w-100" type="submit"><i class="bi bi-search me-1"></i>Search</button>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="hero-stats">
+                    <div><div class="stat-value">{{ featured|length }}+</div><div class="stat-label">Featured Experiences</div></div>
+                    <div><div class="stat-value">100%</div><div class="stat-label">Verified Guide Reviews</div></div>
+                    <div><div class="stat-value">24/7</div><div class="stat-label">Online Booking</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<section class="how-it-works mb-5">
+    <div class="section-heading">
+        <div>
+            <h2>How TrailMate Works</h2>
+            <p>From discovery to a rated experience in three simple steps.</p>
+        </div>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="step-card">
+                <div class="step-icon"><i class="bi bi-search"></i></div>
+                <h5>1. Discover</h5>
+                <p class="text-muted mb-0">Search verified local guides and experiences by location, category, or language.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="step-card">
+                <div class="step-icon"><i class="bi bi-calendar-check"></i></div>
+                <h5>2. Book</h5>
+                <p class="text-muted mb-0">Send a booking request with your preferred date and time &mdash; the guide confirms availability.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="step-card">
+                <div class="step-icon"><i class="bi bi-star"></i></div>
+                <h5>3. Rate &amp; Review</h5>
+                <p class="text-muted mb-0">After your tour, share a rating and review to help other travelers choose with confidence.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="section-heading">
+        <div>
+            <h2>Featured Experiences</h2>
+            <p>Hand-picked, highly rated local tours ready to book.</p>
+        </div>
+        <a href="{{ url_for('main.experience_list') }}" class="btn btn-outline-primary btn-sm">View All <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-4">
+        {% for experience in featured %}
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm experience-card">
+                <div class="card-thumb"></div>
+                <div class="card-body">
+                    <span class="badge text-bg-secondary mb-2">{{ experience.category|title }}</span>
+                    <h5 class="card-title">{{ experience.title }}</h5>
+                    <p class="card-text text-muted mb-1"><i class="bi bi-geo-alt"></i> {{ experience.location }}</p>
+                    <p class="card-text">{{ experience.description[:100] }}{% if experience.description|length > 100 %}…{% endif %}</p>
+                    <p class="mb-1">Guide: <strong>{{ experience.guide.user.full_name }}</strong>
+                        {% if experience.guide.is_verified %}<span class="badge text-bg-success">Verified</span>{% endif %}
+                    </p>
+                    <p class="text-warning mb-2">{{ experience.guide.average_rating|stars }} ({{ experience.guide.average_rating }})</p>
+                    <p class="fw-bold">₦{{ "%.2f"|format(experience.price) }} / {{ experience.duration_hours }}h</p>
+                </div>
+                <div class="card-footer bg-white border-0 pt-0">
+                    <a href="{{ url_for('main.experience_detail', experience_id=experience.id) }}" class="btn btn-outline-primary w-100">View Details</a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <p class="text-muted">No experiences listed yet. Check back soon!</p>
+        {% endfor %}
+    </div>
+</section>
+
+{% if not current_user.is_authenticated %}
+<section class="mt-5">
+    <div class="rounded-4 p-5 text-center text-white" style="background: linear-gradient(135deg, var(--brand-primary), var(--brand-primary-darker));">
+        <h2 class="mb-2">Are you a local tour guide?</h2>
+        <p class="mb-4" style="color: rgba(255,255,255,0.85);">Join TrailMate to showcase your experiences, manage bookings, and grow your income.</p>
+        <a href="{{ url_for('auth.register') }}" class="btn btn-accent px-4">Become a Guide</a>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

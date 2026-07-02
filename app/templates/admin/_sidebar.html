@@ -1,0 +1,18 @@
+<aside class="admin-sidebar">
+    <div class="mb-3 px-2">
+        <div class="fw-bold text-uppercase small text-muted" style="letter-spacing:0.05em;">Admin Panel</div>
+    </div>
+    <a href="{{ url_for('admin.dashboard') }}" class="admin-nav-link {{ 'active' if active == 'dashboard' }}">
+        <i class="bi bi-speedometer2"></i> Dashboard
+    </a>
+    <a href="{{ url_for('admin.users') }}" class="admin-nav-link {{ 'active' if active == 'users' }}">
+        <i class="bi bi-people"></i> Users &amp; Guides
+    </a>
+    <a href="{{ url_for('admin.reviews') }}" class="admin-nav-link {{ 'active' if active == 'reviews' }}">
+        <i class="bi bi-chat-square-text"></i> Reviews
+    </a>
+    <hr>
+    <a href="{{ url_for('main.index') }}" class="admin-nav-link">
+        <i class="bi bi-box-arrow-left"></i> Back to Site
+    </a>
+</aside>

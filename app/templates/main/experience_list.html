@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Explore Experiences{% endblock %}
+{% block content %}
+<div class="section-heading">
+    <div>
+        <h2>Explore Tour Experiences</h2>
+        <p>{{ experiences|length }} experience{{ "s" if experiences|length != 1 else "" }} found.</p>
+    </div>
+</div>
+
+<form method="get" class="row g-2 mb-4 filter-bar p-3">
+    <div class="col-md-3">
+        {{ form.query(class="form-control", placeholder="Search title or description") }}
+    </div>
+    <div class="col-md-2">
+        {{ form.location(class="form-control", placeholder="Location") }}
+    </div>
+    <div class="col-md-2">
+        {{ form.category(class="form-select") }}
+    </div>
+    <div class="col-md-2">
+        {{ form.language(class="form-control", placeholder="Language") }}
+    </div>
+    <div class="col-md-2">
+        {{ form.min_rating(class="form-select") }}
+    </div>
+    <div class="col-md-1">
+        <button type="submit" class="btn btn-primary w-100">Go</button>
+    </div>
+</form>
+
+<div class="row g-4">
+    {% for experience in experiences %}
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm experience-card">
+            <div class="card-thumb"></div>
+            <div class="card-body">
+                <span class="badge text-bg-secondary mb-2">{{ experience.category|title }}</span>
+                <h5 class="card-title">{{ experience.title }}</h5>
+                <p class="card-text text-muted mb-1"><i class="bi bi-geo-alt"></i> {{ experience.location }}</p>
+                <p class="mb-1">Guide: <strong>{{ experience.guide.user.full_name }}</strong>
+                    {% if experience.guide.is_verified %}<span class="badge text-bg-success">Verified</span>{% endif %}
+                </p>
+                <p class="text-warning mb-2">{{ experience.guide.average_rating|stars }} ({{ experience.guide.average_rating }})</p>
+                <p class="fw-bold">₦{{ "%.2f"|format(experience.price) }} / {{ experience.duration_hours }}h</p>
+            </div>
+            <div class="card-footer bg-white border-0">
+                <a href="{{ url_for('main.experience_detail', experience_id=experience.id) }}" class="btn btn-outline-primary w-100">View Details</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-muted">No experiences match your search criteria.</p>
+    {% endfor %}
+</div>
+{% endblock %}

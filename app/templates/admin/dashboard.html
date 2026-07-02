@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="admin-layout">
+    {% set active = "dashboard" %}
+    {% include "admin/_sidebar.html" %}
+    <div class="admin-main">
+        <div class="section-heading">
+            <div>
+                <h2>Admin Monitoring Dashboard</h2>
+                <p>Platform-wide activity at a glance.</p>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-3">
+                <div class="card stat-card p-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="stat-icon"><i class="bi bi-people"></i></div>
+                        <div><h3 class="mb-0">{{ stats.total_users }}</h3><p class="mb-0 text-muted small">Total Users</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card p-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="stat-icon"><i class="bi bi-person-badge"></i></div>
+                        <div><h3 class="mb-0">{{ stats.total_guides }}</h3><p class="mb-0 text-muted small">Guides ({{ stats.verified_guides }} verified)</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card p-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="stat-icon"><i class="bi bi-calendar2-check"></i></div>
+                        <div><h3 class="mb-0">{{ stats.total_bookings }}</h3><p class="mb-0 text-muted small">Total Bookings</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card p-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="stat-icon"><i class="bi bi-star"></i></div>
+                        <div><h3 class="mb-0">{{ stats.total_reviews }}</h3><p class="mb-0 text-muted small">Total Reviews</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="card stat-card text-center p-3">
+                    <h4 class="mb-0">{{ stats.pending_bookings }}</h4><p class="mb-0 text-muted small">Pending Bookings</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card stat-card text-center p-3">
+                    <h4 class="mb-0">{{ stats.accepted_bookings }}</h4><p class="mb-0 text-muted small">Accepted Bookings</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card stat-card text-center p-3">
+                    <h4 class="mb-0">{{ stats.completed_bookings }}</h4><p class="mb-0 text-muted small">Completed Bookings</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card p-3 h-100">
+                    <h3 class="h6 mb-3">Recent Users</h3>
+                    <ul class="list-group list-group-flush">
+                        {% for user in recent_users %}
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>{{ user.full_name }} <span class="text-muted">({{ user.role }})</span></span>
+                            <small class="text-muted">{{ user.created_at.strftime('%d %b %Y') }}</small>
+                        </li>
+                        {% else %}
+                        <li class="list-group-item px-0 text-muted">No users yet.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card p-3 h-100">
+                    <h3 class="h6 mb-3">Recent Bookings</h3>
+                    <ul class="list-group list-group-flush">
+                        {% for booking in recent_bookings %}
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>{{ booking.experience.title }}</span>
+                            <span class="badge status-{{ booking.status }}">{{ booking.status|title }}</span>
+                        </li>
+                        {% else %}
+                        <li class="list-group-item px-0 text-muted">No bookings yet.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Moderate Reviews{% endblock %}
+{% block content %}
+<div class="admin-layout">
+    {% set active = "reviews" %}
+    {% include "admin/_sidebar.html" %}
+    <div class="admin-main">
+        <div class="section-heading">
+            <div>
+                <h2>Moderate Reviews</h2>
+                <p>Flag or remove reviews that violate platform guidelines.</p>
+            </div>
+        </div>
+        <div class="card p-0">
+        <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr><th>Experience</th><th>Reviewer</th><th>Rating</th><th>Comment</th><th>Flagged</th><th></th></tr>
+            </thead>
+            <tbody>
+                {% for review in reviews %}
+                <tr>
+                    <td>{{ review.booking.experience.title }}</td>
+                    <td>{{ review.booking.tourist.full_name }}</td>
+                    <td class="text-warning">{{ review.rating|stars }}</td>
+                    <td>{{ review.comment }}</td>
+                    <td>{% if review.is_flagged %}<span class="badge text-bg-danger">Flagged</span>{% else %}—{% endif %}</td>
+                    <td class="text-end">
+                        <form action="{{ url_for('admin.flag_review', review_id=review.id) }}" method="post" class="d-inline">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="btn btn-sm btn-outline-warning">{{ "Unflag" if review.is_flagged else "Flag" }}</button>
+                        </form>
+                        <form action="{{ url_for('admin.delete_review', review_id=review.id) }}" method="post" class="d-inline" onsubmit="return confirm('Delete this review?');">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="text-center text-muted py-4">No reviews submitted yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

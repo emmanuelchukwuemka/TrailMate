@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Edit Profile{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="h4 mb-4">Edit Guide Profile</h2>
+                {% if profile.profile_image %}
+                <img src="{{ url_for('static', filename='uploads/' ~ profile.profile_image) }}" class="rounded-circle mb-3" width="90" height="90" style="object-fit: cover;">
+                {% endif %}
+                <form method="post" enctype="multipart/form-data" novalidate>
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ form.bio.label(class="form-label") }}
+                        {{ form.bio(class="form-control", rows=4) }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.specializations.label(class="form-label") }}
+                        {{ form.specializations(class="form-control", placeholder="e.g. Hiking, History, Food Tours") }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.languages.label(class="form-label") }}
+                        {{ form.languages(class="form-control", placeholder="e.g. English, Igbo, French") }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.profile_image.label(class="form-label") }}
+                        {{ form.profile_image(class="form-control") }}
+                        {% for error in form.profile_image.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Profile</button>
+                    <a href="{{ url_for('guides.dashboard') }}" class="btn btn-link">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

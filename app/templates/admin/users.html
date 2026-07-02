@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Manage Users{% endblock %}
+{% block content %}
+<div class="admin-layout">
+    {% set active = "users" %}
+    {% include "admin/_sidebar.html" %}
+    <div class="admin-main">
+        <div class="section-heading">
+            <div>
+                <h2>Users &amp; Guides</h2>
+                <p>Manage accounts and verify local tour guides.</p>
+            </div>
+        </div>
+        <div class="card p-0">
+        <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Guide Status</th><th></th></tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.full_name }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.role|title }}</td>
+                    <td>{{ user.created_at.strftime('%d %b %Y') }}</td>
+                    <td>
+                        {% if user.guide_profile %}
+                            {% if user.guide_profile.is_verified %}
+                            <span class="badge text-bg-success">Verified</span>
+                            {% else %}
+                            <span class="badge text-bg-secondary">Unverified</span>
+                            {% endif %}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                    <td class="text-end">
+                        {% if user.guide_profile %}
+                            {% if user.guide_profile.is_verified %}
+                            <form action="{{ url_for('admin.unverify_guide', guide_id=user.guide_profile.id) }}" method="post" class="d-inline">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="btn btn-sm btn-outline-secondary">Revoke Verification</button>
+                            </form>
+                            {% else %}
+                            <form action="{{ url_for('admin.verify_guide', guide_id=user.guide_profile.id) }}" method="post" class="d-inline">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="btn btn-sm btn-success">Verify Guide</button>
+                            </form>
+                            {% endif %}
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="text-center text-muted py-4">No users yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

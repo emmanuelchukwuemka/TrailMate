@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Guide Dashboard{% endblock %}
+{% block content %}
+<div class="section-heading">
+    <div>
+        <h2>My Guide Dashboard</h2>
+        <p>Manage your listings, bookings, and profile.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('guides.edit_profile') }}" class="btn btn-outline-secondary"><i class="bi bi-pencil-square me-1"></i>Edit Profile</a>
+        <a href="{{ url_for('guides.new_experience') }}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>New Experience</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="stat-icon"><i class="bi bi-map"></i></div>
+                <div><h3 class="mb-0">{{ experiences|length }}</h3><p class="mb-0 text-muted small">Listings</p></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="stat-icon"><i class="bi bi-hourglass-split"></i></div>
+                <div><h3 class="mb-0">{{ pending_count }}</h3><p class="mb-0 text-muted small">Pending Requests</p></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="stat-icon"><i class="bi bi-calendar2-week"></i></div>
+                <div><h3 class="mb-0">{{ upcoming_count }}</h3><p class="mb-0 text-muted small">Upcoming Bookings</p></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="stat-icon"><i class="bi bi-star"></i></div>
+                <div><h3 class="mb-0 text-warning">{{ profile.average_rating }}</h3><p class="mb-0 text-muted small">Average Rating</p></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if not profile.is_verified %}
+<div class="alert alert-warning"><i class="bi bi-exclamation-triangle me-1"></i>Your guide profile is not yet verified by the admin. Complete your profile to speed up verification.</div>
+{% endif %}
+
+<h3 class="h5 mb-3">My Experience Listings</h3>
+<div class="card p-0">
+<div class="table-responsive">
+<table class="table table-hover align-middle mb-0">
+    <thead class="table-light">
+        <tr><th>Title</th><th>Location</th><th>Category</th><th>Price</th><th>Bookings</th><th></th></tr>
+    </thead>
+    <tbody>
+        {% for experience in experiences %}
+        <tr>
+            <td>{{ experience.title }}</td>
+            <td>{{ experience.location }}</td>
+            <td>{{ experience.category|title }}</td>
+            <td>₦{{ "%.2f"|format(experience.price) }}</td>
+            <td>{{ experience.bookings.count() }}</td>
+            <td class="text-end">
+                <a href="{{ url_for('guides.edit_experience', experience_id=experience.id) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
+                <form action="{{ url_for('guides.delete_experience', experience_id=experience.id) }}" method="post" class="d-inline" onsubmit="return confirm('Delete this experience listing?');">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-muted py-4">You haven't created any experience listings yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+</div>
+{% endblock %}
