@@ -1,0 +1,25 @@
+databases:
+  - name: trailmate-db
+    plan: free
+    databaseName: trailmate
+    user: trailmate
+
+services:
+  - type: web
+    name: trailmate
+    env: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt && flask init-db && flask create-admin"
+    startCommand: "gunicorn --bind 0.0.0.0:$PORT run:app"
+    healthCheckPath: /healthz
+    envVars:
+      - key: FLASK_APP
+        value: run.py
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.12.6
+      - key: DATABASE_URL
+        fromDatabase:
+          name: trailmate-db
+          property: connectionString
