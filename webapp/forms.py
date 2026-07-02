@@ -22,7 +22,7 @@ from wtforms.validators import (
     ValidationError,
 )
 
-from app.models import User
+from webapp.models import User
 
 CATEGORY_CHOICES = [
     ("cultural", "Cultural Tour"),

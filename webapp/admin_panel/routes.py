@@ -1,8 +1,8 @@
 from flask import Blueprint, render_template, redirect, url_for, flash
 
-from app.decorators import role_required
-from app.extensions import db
-from app.models import (
+from webapp.decorators import role_required
+from webapp.extensions import db
+from webapp.models import (
     ROLE_ADMIN,
     ROLE_GUIDE,
     User,

@@ -4,7 +4,7 @@ from flask import Flask, render_template, jsonify
 from whitenoise import WhiteNoise
 
 from config import Config
-from app.extensions import db, login_manager, csrf
+from webapp.extensions import db, login_manager, csrf
 
 
 def create_app(config_class=Config):
@@ -28,17 +28,17 @@ def create_app(config_class=Config):
     login_manager.init_app(app)
     csrf.init_app(app)
 
-    from app.models import User
+    from webapp.models import User
 
     @login_manager.user_loader
     def load_user(user_id):
         return db.session.get(User, int(user_id))
 
-    from app.main.routes import main_bp
-    from app.auth.routes import auth_bp
-    from app.guides.routes import guides_bp
-    from app.bookings.routes import bookings_bp
-    from app.admin_panel.routes import admin_bp
+    from webapp.main.routes import main_bp
+    from webapp.auth.routes import auth_bp
+    from webapp.guides.routes import guides_bp
+    from webapp.bookings.routes import bookings_bp
+    from webapp.admin_panel.routes import admin_bp
 
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp)

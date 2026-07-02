@@ -10,11 +10,11 @@ services:
     env: python
     plan: free
     buildCommand: "pip install -r requirements.txt && flask init-db && flask create-admin"
-    startCommand: "gunicorn --bind 0.0.0.0:$PORT run:app"
+    startCommand: "gunicorn --bind 0.0.0.0:$PORT app:app"
     healthCheckPath: /healthz
     envVars:
       - key: FLASK_APP
-        value: run.py
+        value: app.py
       - key: SECRET_KEY
         generateValue: true
       - key: PYTHON_VERSION

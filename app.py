@@ -1,6 +1,6 @@
-from app import create_app
-from app.extensions import db
-from app.models import User, GuideProfile, Experience, ROLE_ADMIN, ROLE_GUIDE, ROLE_TOURIST
+from webapp import create_app
+from webapp.extensions import db
+from webapp.models import User, GuideProfile, Experience, ROLE_ADMIN, ROLE_GUIDE, ROLE_TOURIST
 
 app = create_app()
 

@@ -1,10 +1,10 @@
 from flask import Blueprint, render_template, redirect, url_for, flash, abort
 from flask_login import login_required, current_user
 
-from app.decorators import role_required
-from app.extensions import db
-from app.forms import BookingForm, ReviewForm
-from app.models import (
+from webapp.decorators import role_required
+from webapp.extensions import db
+from webapp.forms import BookingForm, ReviewForm
+from webapp.models import (
     ROLE_TOURIST,
     ROLE_GUIDE,
     Booking,

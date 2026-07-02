@@ -1,11 +1,11 @@
 from flask import Blueprint, render_template, redirect, url_for, flash, abort
 from flask_login import login_required, current_user
 
-from app.decorators import role_required
-from app.extensions import db
-from app.forms import GuideProfileForm, ExperienceForm
-from app.models import ROLE_GUIDE, Experience, BOOKING_PENDING, BOOKING_ACCEPTED
-from app.utils import save_uploaded_image
+from webapp.decorators import role_required
+from webapp.extensions import db
+from webapp.forms import GuideProfileForm, ExperienceForm
+from webapp.models import ROLE_GUIDE, Experience, BOOKING_PENDING, BOOKING_ACCEPTED
+from webapp.utils import save_uploaded_image
 
 guides_bp = Blueprint("guides", __name__, url_prefix="/guide")
 

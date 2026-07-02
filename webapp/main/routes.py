@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, request
 
-from app.forms import SearchForm
-from app.models import Experience, GuideProfile, db
+from webapp.forms import SearchForm
+from webapp.models import Experience, GuideProfile, db
 
 main_bp = Blueprint("main", __name__)
 

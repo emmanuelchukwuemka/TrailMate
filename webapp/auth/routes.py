@@ -1,9 +1,9 @@
 from flask import Blueprint, render_template, redirect, url_for, flash, request
 from flask_login import login_user, logout_user, login_required, current_user
 
-from app.extensions import db
-from app.forms import RegistrationForm, LoginForm
-from app.models import User, ROLE_ADMIN
+from webapp.extensions import db
+from webapp.forms import RegistrationForm, LoginForm
+from webapp.models import User, ROLE_ADMIN
 
 auth_bp = Blueprint("auth", __name__, url_prefix="/auth")
 
